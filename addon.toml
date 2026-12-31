@@ -1,0 +1,17 @@
+id          = "dockpost.contacts"
+version     = "0.1.0"
+key         = "RWRtZuvlVrvlvGNoqGd7gfbGBwNwriiML3CuRaXeGEVFcNRLtU1bTzUP"
+provides    = ["contacts.view"]
+requires    = ["contacts.store ^1"]
+permissions = ["contacts:read", "contacts:write"]
+languages   = ["en", "de", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh"]
+
+[contributes.rail]
+icon  = "contacts.svg"
+title = "Contacts"
+
+[[contributes.actions]]
+id      = "add-sender"
+title   = "Add sender to contacts"
+titles  = { de = "Absender zu Kontakten hinzufügen", es = "Añadir remitente a contactos", fr = "Ajouter l’expéditeur aux contacts", hi = "प्रेषक को संपर्कों में जोड़ें", it = "Aggiungi mittente ai contatti", ja = "差出人を連絡先に追加", ko = "보낸 사람을 연락처에 추가", nl = "Afzender aan contacten toevoegen", pl = "Dodaj nadawcę do kontaktów", pt = "Adicionar remetente aos contatos", ru = "Добавить отправителя в контакты", tr = "Göndereni kişilere ekle", zh = "将发件人添加到联系人" }
+accepts = "email"
