@@ -1,5 +1,5 @@
 id          = "dockpost.contacts"
-version     = "0.1.0"
+version     = "0.1.1"
 key         = "RWRtZuvlVrvlvGNoqGd7gfbGBwNwriiML3CuRaXeGEVFcNRLtU1bTzUP"
 provides    = ["contacts.view"]
 requires    = ["contacts.store ^1"]
