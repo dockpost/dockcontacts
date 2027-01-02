@@ -236,8 +236,8 @@
 <div class="app">
   <aside aria-label={t("title")}>
     <div class="top">
+      <div class="new"><Button variant="primary" disabled={!targets.length} title="{t('new')} (N)" onclick={() => edit(null)}>{t("new")}</Button></div>
       <input bind:this={search} bind:value={query} type="search" placeholder="{t('search')} (/)" aria-label={t("search")} />
-      <Button variant="primary" disabled={!targets.length} title="{t('new')} (N)" aria-label={t("new")} onclick={() => edit(null)}>+</Button>
     </div>
     {#if !loaded}
       <div aria-busy="true">{#each { length: 8 } as _, i (i)}<div class="skeleton"><span></span><i style:width="{45 + ((i * 17) % 40)}%"></i></div>{/each}</div>
@@ -401,7 +401,8 @@
     display: flex;
   }
   aside {
-    width: 280px;
+    width: 240px;
+    box-sizing: border-box;
     flex: none;
     border-right: 1px solid var(--line);
     background: var(--surface);
@@ -411,13 +412,16 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    display: flex;
-    gap: 8px;
+    display: grid;
     padding: 12px 10px;
     background: var(--surface);
   }
+  .new {
+    display: grid;
+    margin: 0 4px 14px;
+  }
   .top input {
-    flex: 1;
+    margin: 0 4px;
   }
   ul {
     list-style: none;
@@ -447,8 +451,11 @@
     background: var(--hover);
   }
   .entry.active {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    box-shadow: inset 3px 0 var(--accent);
+  }
+  .entry.active .name {
+    font-weight: 600;
   }
   .avatar {
     flex: none;
@@ -482,10 +489,6 @@
   .second {
     font-size: 12px;
     color: var(--muted);
-  }
-  .active .second {
-    color: inherit;
-    opacity: 0.85;
   }
   .skeleton {
     display: flex;
@@ -682,6 +685,6 @@
   }
   .error {
     margin: 0 0 12px;
-    color: #c0392b;
+    color: var(--danger, #c0392b);
   }
 </style>
