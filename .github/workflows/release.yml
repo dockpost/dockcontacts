@@ -34,7 +34,7 @@ jobs:
         run: npm ci --engine-strict && npm test && npm run build
 
       - name: Install dockpost-package
-        run: cargo install --locked --git https://github.com/dockpost/dockpost --rev 2fcdd2d3d4acfbbb9c3b73d12ef2372b14b15af9 dockpost-package
+        run: cargo install --locked --git https://github.com/dockpost/dockpost --rev d37e24bb88b16c509d5e1ebe4af8b3702de02a1f dockpost-package
 
       - name: Pack and sign
         env:
